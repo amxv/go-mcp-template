@@ -19,7 +19,7 @@ func makeServer() *mcp.Server {
 	mcp.AddTool(s, &mcp.Tool{
 		Name:        "echo_text",
 		Description: "Echo text back. Demonstrates typed MCP tool arguments and text content.",
-		Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true},
+		Annotations: toolAnnotations(),
 	}, func(_ context.Context, _ *mcp.CallToolRequest, input struct {
 		Text string `json:"text" jsonschema:"The text to echo"`
 	}) (*mcp.CallToolResult, any, error) {
@@ -28,7 +28,7 @@ func makeServer() *mcp.Server {
 	mcp.AddTool(s, &mcp.Tool{
 		Name:        "add_numbers",
 		Description: "Add two numbers. Demonstrates typed MCP tool arguments and structured output.",
-		Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true},
+		Annotations: toolAnnotations(),
 	}, func(_ context.Context, _ *mcp.CallToolRequest, input struct {
 		A float64 `json:"a" jsonschema:"First operand"`
 		B float64 `json:"b" jsonschema:"Second operand"`
@@ -40,4 +40,13 @@ func makeServer() *mcp.Server {
 		}{Sum: input.A + input.B}, nil
 	})
 	return s
+}
+
+// toolAnnotations marks a tool read-only, non-destructive and closed-world.
+// MCP treats an omitted destructiveHint or openWorldHint as true, so both are
+// set to false explicitly. The hints are client discovery metadata, not
+// permissions.
+func toolAnnotations() *mcp.ToolAnnotations {
+	destructive, openWorld := false, false
+	return &mcp.ToolAnnotations{ReadOnlyHint: true, DestructiveHint: &destructive, OpenWorldHint: &openWorld}
 }

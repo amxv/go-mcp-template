@@ -38,8 +38,8 @@ func TestSampleToolAnnotations(t *testing.T) {
 		if string(tool.Annotations["readOnlyHint"]) != "true" {
 			t.Errorf("%s: expected readOnlyHint=true, got %s", tool.Name, tool.Annotations["readOnlyHint"])
 		}
-		if _, present := tool.Annotations["openWorldHint"]; present {
-			t.Errorf("%s: openWorldHint must be omitted", tool.Name)
+		if string(tool.Annotations["openWorldHint"]) != "false" || string(tool.Annotations["destructiveHint"]) != "false" {
+			t.Errorf("%s: openWorldHint and destructiveHint must be false, got %s and %s", tool.Name, tool.Annotations["openWorldHint"], tool.Annotations["destructiveHint"])
 		}
 	}
 }
