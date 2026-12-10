@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Go MCP Template",
   strapline: "A small Go MCP server for Vercel",
   description:
-    "A reusable Go MCP server template with stateless Streamable HTTP, API-key authentication, sample tools, Vercel deployment and ZueDocs.",
+    "A reusable Go MCP server template with stateless Streamable HTTP, keymaster OAuth, sample tools, Vercel deployment and ZueDocs.",
   repoUrl: "https://github.com/amxv/go-mcp-template",
   accentColor: "#0369a1",
   accentColorDark: "#38bdf8",

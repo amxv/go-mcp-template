@@ -10,10 +10,10 @@ summary: Vercel, custom domains, API keys, and Git-triggered deployments.
 
 Create a new Vercel project from your Git repository. Its **Root Directory** should be the repository root (`/`), Framework Preset **Other**. The root `vercel.json` maps `/mcp` to the Go Function under `api/mcp.go` and limits Git auto-deployments to `main`.
 
-Set **`MCP_API_KEY`** as a Production environment variable; use a long random value and keep it secret.
+Set **`KEYMASTER_ISSUER`**, **`MCP_RESOURCE_URL`** and **`KEYMASTER_OWNER_SUBJECT`** as Production environment variables, and add the MCP URL to keymaster's `KEYMASTER_RESOURCES_JSON`:
 
 ```text
-https://api.your-domain.example/mcp?key=<your-secret>
+https://api.your-domain.example/mcp
 ```
 
 Test the MCP initialization handshake and verify that unauthenticated requests get 401 before connecting a client.

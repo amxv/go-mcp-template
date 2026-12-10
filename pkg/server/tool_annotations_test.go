@@ -9,8 +9,8 @@ import (
 )
 
 func TestSampleToolAnnotations(t *testing.T) {
-	t.Setenv("MCP_API_KEY", "test-key")
-	req := httptest.NewRequest(http.MethodPost, "/mcp?key=test-key", strings.NewReader(`{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}`))
+	testIssuer(t)
+	req := authorized(httptest.NewRequest(http.MethodPost, "/mcp", strings.NewReader(`{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}`)))
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json, text/event-stream")
 	req.Header.Set("Mcp-Protocol-Version", "2025-11-25")

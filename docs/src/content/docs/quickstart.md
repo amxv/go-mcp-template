@@ -23,13 +23,13 @@ The server uses the official Go MCP SDK. The implementation lives in `pkg/server
 
 ## Production endpoint
 
-Deploy the repository root to Vercel, selecting **Other** as the framework. Configure the Production secret `MCP_API_KEY` with a long randomly generated value.
+Deploy the repository root to Vercel, selecting **Other** as the framework. Configure `KEYMASTER_ISSUER`, `MCP_RESOURCE_URL` and `KEYMASTER_OWNER_SUBJECT` so the server accepts tokens from your keymaster:
 
 ```text
-https://your-domain.example/mcp?key=<your-private-key>
+https://your-domain.example/mcp
 ```
 
-This is a **stateless Streamable HTTP** MCP server. You don't need a session database. The server denies all requests if `MCP_API_KEY` is missing. Treat the full URL as a secret; query keys can appear in proxy logs and copied URLs.
+This is a **stateless Streamable HTTP** MCP server. You don't need a session database. The server denies all requests if the keymaster settings are missing. Connect clients with OAuth; the URL contains no secret.
 
 ## Local documentation
 
