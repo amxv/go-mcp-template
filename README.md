@@ -19,7 +19,7 @@ A minimal, production-ready **Go MCP server template** that deploys as a Vercel 
 2. Replace `github.com/amxv/go-mcp-template` in `go.mod` and `api/mcp.go` with your new module path.
 3. Rename the MCP implementation in `pkg/server/tools.go` and replace the two sample handlers with your real tools.
 4. Set up a Vercel project with the repository root as its Root Directory, Framework Preset **Other**, and Git auto-deployments on `main`.
-5. Set `KEYMASTER_ISSUER`, `MCP_RESOURCE_URL` (`https://your-api-domain.example/mcp`) and `KEYMASTER_OWNER_SUBJECT` in the Vercel **Production** environment. Nothing is registered in keymaster.
+5. Set `KEYMASTER_URL` (your keymaster, such as `https://api.keymaster.example.com`) and `MCP_RESOURCE_URL` (`https://your-api-domain.example/mcp`) in the Vercel **Production** environment. Nothing is registered in keymaster.
 6. Connect ChatGPT or Claude to `https://your-api-domain.example/mcp` with **OAuth**, then approve it on keymaster with your passkey. The first connection is marked **New server**; approving it adds the server.
 
 For a custom domain, attach it to Vercel and configure the DNS record Vercel provides. Keep DNS-only mode during ownership verification.

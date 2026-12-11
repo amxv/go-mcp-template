@@ -11,9 +11,8 @@ import (
 )
 
 func TestMCPRequiresKeymasterConfiguration(t *testing.T) {
-	t.Setenv("KEYMASTER_ISSUER", "")
+	t.Setenv("KEYMASTER_URL", "")
 	t.Setenv("MCP_RESOURCE_URL", testResource)
-	t.Setenv("KEYMASTER_OWNER_SUBJECT", "owner")
 	recorder := httptest.NewRecorder()
 	Handler().ServeHTTP(recorder, httptest.NewRequest(http.MethodPost, "/mcp", nil))
 	if recorder.Code != http.StatusServiceUnavailable {

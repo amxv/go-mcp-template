@@ -23,7 +23,7 @@ The server uses the official Go MCP SDK. The implementation lives in `pkg/server
 
 ## Production endpoint
 
-Deploy the repository root to Vercel, selecting **Other** as the framework. Configure `KEYMASTER_ISSUER`, `MCP_RESOURCE_URL` and `KEYMASTER_OWNER_SUBJECT` so the server accepts tokens from your keymaster:
+Deploy the repository root to Vercel, selecting **Other** as the framework. Configure `KEYMASTER_URL` and `MCP_RESOURCE_URL` so the server accepts tokens from your keymaster:
 
 ```text
 https://your-domain.example/mcp

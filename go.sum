@@ -1,5 +1,5 @@
-github.com/amxv/keymaster v0.1.0 h1:KCawu0J5P+TZ0tBNlNNA4nsyU5SuxoJJFSiuJKzD8xA=
-github.com/amxv/keymaster v0.1.0/go.mod h1:3WOwYmxgNDHEs29xmsYUVvuKp6Jxfmt3VrZ8TbS9w6U=
+github.com/amxv/keymaster v0.2.0 h1:xH3stUMkt6ix7XAUzhyZHWhZeYghgo71xuDta+UueMI=
+github.com/amxv/keymaster v0.2.0/go.mod h1:3WOwYmxgNDHEs29xmsYUVvuKp6Jxfmt3VrZ8TbS9w6U=
 github.com/golang-jwt/jwt/v5 v5.3.1 h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=
 github.com/golang-jwt/jwt/v5 v5.3.1/go.mod h1:fxCRLWMO43lRc8nhHWY6LGqRcf+1gQWArsqaEUEa5bE=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=

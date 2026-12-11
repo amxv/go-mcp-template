@@ -27,7 +27,7 @@ The code uses the official `github.com/modelcontextprotocol/go-sdk/mcp` implemen
 
 The sample tool catalog is static, so it explicitly leaves `tools.listChanged` disabled. This preserves tool discovery and listing without inviting a long-lived `subscriptions/listen` request. The Go SDK can open an SSE stream for that POST even with JSON responses enabled. Only set `ListChanged: true` for a catalog that changes at runtime, and host it where long-lived requests are supported.
 
-Requests need a keymaster access token whose audience is `MCP_RESOURCE_URL` and whose subject is `KEYMASTER_OWNER_SUBJECT`, verified offline against the issuer's published keys. Missing configuration returns HTTP 503; an absent or invalid token returns HTTP 401 with a `WWW-Authenticate` challenge pointing at `/.well-known/oauth-protected-resource/mcp`. Responses include no-store and no-referrer headers.
+Requests need a keymaster access token whose audience is `MCP_RESOURCE_URL` issued by `KEYMASTER_URL`, verified offline against keymaster's published keys. Missing configuration returns HTTP 503; an absent or invalid token returns HTTP 401 with a `WWW-Authenticate` challenge pointing at `/.well-known/oauth-protected-resource/mcp`. Responses include no-store and no-referrer headers.
 
 ## Adding a tool
 
