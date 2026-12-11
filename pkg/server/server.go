@@ -5,7 +5,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/amxv/go-mcp-template/pkg/keymaster"
+	keymaster "github.com/amxv/keymaster/resource"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 

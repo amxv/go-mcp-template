@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/amxv/go-mcp-template/pkg/keymaster"
+	keymaster "github.com/amxv/keymaster/resource"
 )
 
 const testResource = "https://mcp.example.com/mcp"
